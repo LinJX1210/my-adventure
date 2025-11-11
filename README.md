@@ -1,31 +1,40 @@
 # 我的冒险 (My Adventure)
 
-🎮 基于AI的互动式文字冒险游戏
+🎮 基于 AI 的互动式文字冒险游戏
 
-一个使用 Vue 3 + Vite 构建的文字冒险游戏，通过AI驱动的对话系统，为玩家创造独特的冒险体验。
+使用 Vue 3 + Vite 构建的文字冒险游戏，通过 AI 驱动的对话系统，为玩家创造独特的冒险体验。
 
 ## ✨ 特性
 
 - 🎭 **角色自定义** - 选择时代背景、性别和性取向，创建独特的角色
-- 🤖 **AI驱动** - 使用先进的AI模型生成动态剧情和对话
+- 🤖 **AI 驱动** - 使用 Kimi AI 生成动态剧情和对话
 - 💾 **自动保存** - 游戏进度自动保存到本地存储
-- 📱 **响应式设计** - 完美支持桌面端、平板和移动设备
-- 🎨 **精美UI** - 现代化的紫色渐变主题，流畅的动画效果
+- 📱 **响应式设计** - 完美支持桌面端和移动设备
+- 🎨 **精美 UI** - 简洁现代的界面设计
 - ⚡ **快速响应** - 优化的性能，流畅的用户体验
 
 ## 🚀 快速开始
 
-### 方式一：开发模式（推荐开发者）
+### 本地开发
 
 #### 环境要求
 
-- Node.js 16+ 
+- Node.js 16+
 - npm 或 yarn
 
 #### 安装依赖
 
 ```bash
 npm install
+```
+
+#### 配置 API 密钥
+
+创建 `.env` 文件：
+
+```env
+VITE_API_BASE_URL=https://api.moonshot.cn/v1
+VITE_API_KEY=your-kimi-api-key-here
 ```
 
 #### 开发模式
@@ -42,87 +51,36 @@ npm run dev
 npm run build
 ```
 
-#### 预览生产构建
-
-```bash
-npm run preview
-```
-
 #### 运行测试
 
 ```bash
 npm test
 ```
 
-### 方式二：便携版打包（推荐分享）
+### 在线体验
 
-如果你想把游戏分享给朋友，让他们无需安装任何软件就能玩：
+访问：`https://你的用户名.github.io/my-adventure/`
 
-#### 1. 创建便携包
-
-```bash
-# Windows 用户直接双击
-创建便携包.bat
-
-# 或者在命令行运行
-.\创建便携包.bat
-```
-
-#### 2. 等待打包完成
-
-- 自动下载 Node.js 便携版（约 50MB）
-- 构建生产版本
-- 安装运行时依赖
-- 生成配置文件和文档
-- 整个过程约 5-10 分钟
-
-#### 3. 分享给朋友
-
-打包完成后会生成 `游戏便携版` 文件夹：
-
-1. 将文件夹压缩成 ZIP（约 30-40MB）
-2. 通过微信/QQ/网盘发送给朋友
-3. 朋友解压后双击 `启动游戏.bat` 即可
-
-**朋友无需安装 Node.js 或任何依赖！**
-
-#### 便携版特点
-
-- ✅ 开箱即用，无需安装
-- ✅ 包含完整运行环境
-- ✅ 支持 Windows 10/11 64位
-- ✅ 文件大小合理（压缩后 30-40MB）
-- ✅ 配置简单，易于修改
-
-#### 便携版配置
-
-API 密钥配置文件位于：`游戏便携版/dist/config.js`
-
-```javascript
-window.GAME_CONFIG = {
-  apiBaseUrl: 'https://api.moonshot.cn/v1',
-  apiKey: 'your-api-key-here',
-  port: 8080
-};
-```
+（部署后自动更新）
 
 ## 🎮 如何游玩
 
-1. **创建角色** - 选择你的时代背景（中世纪奇幻、现代都市、赛博朋克）
+1. **创建角色** - 选择时代背景（中世纪奇幻、现代都市、赛博朋克）
 2. **设定属性** - 选择性别和性取向
-3. **开始冒险** - AI将为你生成独特的开场剧情
-4. **互动对话** - 输入你的行动，AI会根据你的选择推进剧情
-5. **随时保存** - 游戏进度自动保存，可随时继续
+3. **开始冒险** - AI 为你生成独特的开场剧情
+4. **互动对话** - 输入你的行动，AI 根据你的选择推进剧情
+5. **自动保存** - 游戏进度自动保存，可随时继续
 
 ## 🛠️ 技术栈
 
 - **前端框架**: Vue 3 (Composition API)
-- **构建工具**: Vite
-- **状态管理**: Composables (useGameState)
-- **HTTP客户端**: Axios
+- **构建工具**: Vite 5
+- **状态管理**: Composables
+- **HTTP 客户端**: Axios
 - **测试框架**: Vitest + Vue Test Utils
-- **样式**: CSS3 (CSS Variables)
-- **AI服务**: SiliconFlow API
+- **样式**: CSS3
+- **AI 服务**: Kimi (Moonshot AI)
+- **部署**: GitHub Pages
 
 ## 📁 项目结构
 
@@ -152,65 +110,84 @@ my-adventure/
 └── tests/               # 测试文件
 ```
 
+## 📦 部署到 GitHub Pages
+
+### 1. 修改配置
+
+在 `vite.config.js` 中修改 `base` 路径为你的仓库名：
+
+```javascript
+base: process.env.NODE_ENV === 'production' ? '/你的仓库名/' : '/',
+```
+
+### 2. 推送到 GitHub
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/你的用户名/仓库名.git
+git branch -M main
+git push -u origin main
+```
+
+### 3. 启用 GitHub Pages
+
+- 进入仓库 Settings → Pages
+- Source 选择：GitHub Actions
+- 等待部署完成
+
+### 4. 访问
+
+`https://你的用户名.github.io/仓库名/`
+
 ## ⚙️ 配置
 
-### API密钥配置
+### API 密钥
 
-创建 `.env` 文件并配置你的API密钥：
+**本地开发**：创建 `.env` 文件
 
 ```env
-VITE_API_BASE_URL=https://api.siliconflow.cn/v1
-VITE_API_KEY=your-api-key-here
+VITE_API_BASE_URL=https://api.moonshot.cn/v1
+VITE_API_KEY=your-kimi-api-key-here
 ```
+
+**生产环境**：修改 `public/config.js`
+
+```javascript
+window.GAME_CONFIG = {
+  apiBaseUrl: 'https://api.moonshot.cn/v1',
+  apiKey: 'your-api-key-here',
+  port: 8080
+};
+```
+
+⚠️ **注意**：前端代码中的 API 密钥会暴露，建议使用限额较小的测试密钥
 
 ## 🧪 测试
 
-项目包含完整的单元测试和组件测试：
-
 ```bash
-# 运行所有测试
 npm test
-
-# 监听模式
-npm run test:watch
 ```
 
 测试覆盖：
-- ✅ 工具函数测试
-- ✅ API服务测试
-- ✅ 状态管理测试
+- ✅ 工具函数
+- ✅ API 服务
+- ✅ 状态管理
 - ✅ 组件单元测试
-- ✅ 集成测试
 
-## 📝 开发规范
+## 🎨 特色
 
-- 使用 Vue 3 Composition API
-- 遵循单一职责原则
-- 组件化开发
-- 响应式设计优先
-- 完整的错误处理
-- 代码注释清晰
-
-## 🎨 设计系统
-
-- **主色调**: 紫色渐变 (#667eea → #764ba2)
-- **字体**: 系统默认字体栈
-- **圆角**: 4个级别 (sm, md, lg, xl)
-- **阴影**: 4个级别 (sm, md, lg, xl)
-- **间距**: 统一的间距系统
+- 简洁现代的界面设计
+- 流畅的动画效果
+- 响应式布局
+- 自动保存游戏进度
+- 支持自由输入和选项选择
 
 ## 📄 许可证
 
 MIT License
 
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-## 📮 联系方式
-
-如有问题或建议，请提交 Issue。
-
 ---
 
-Made with ❤️ using Vue 3 + Vite
+Made with ❤️ using Vue 3 + Vite + Kimi AI
